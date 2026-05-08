@@ -1,0 +1,279 @@
+/* Print styles for A4 */
+@page {
+  size: A4;
+  margin: 18mm 16mm;
+}
+
+/* On-screen preview should look like pages */
+.print-root {
+  --pv-bg: #FAFAFA;
+  --pv-paper: #FFFFFF;
+  --pv-ink: #333333;
+  --pv-muted: #666666;
+  --pv-panel: #F5F5F0;
+  --pv-accent: #FF6A00;
+  background: var(--pv-bg);
+}
+
+.print-container {
+  max-width: 1100px;
+}
+
+/* Prevent nested MUI layout from shifting alignment inside template */
+.print-main .MuiContainer-root {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.print-main .MuiPaper-root {
+  background: transparent !important;
+}
+
+.print-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--pv-paper);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin: 10px auto;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.print-pageGrid {
+  display: grid;
+  grid-template-columns: 56mm 1fr;
+  min-height: 297mm;
+}
+
+.print-sidebar {
+  position: relative;
+  background: var(--pv-ink);
+  color: #FFFFFF;
+}
+
+.print-sidebarInner {
+  padding: 12mm 10mm;
+  display: grid;
+  gap: 10mm;
+}
+
+.print-sidebarTag {
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.print-sidebarTitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.18em;
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.print-sidebarSub {
+  letter-spacing: 0.24em;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.print-sidebarAccent {
+  position: absolute;
+  right: 0;
+  top: 18mm;
+  width: 10mm;
+  height: 36mm;
+  background: var(--pv-accent);
+}
+
+.print-main {
+  padding: 12mm;
+  color: var(--pv-ink);
+  background: var(--pv-paper);
+}
+
+.print-mainHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.print-cornerAccent {
+  width: 22mm;
+  height: 22mm;
+  background: var(--pv-panel);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.print-title {
+  color: var(--pv-ink);
+}
+
+.print-hero {
+  position: relative;
+  margin-top: 10mm;
+  background: var(--pv-panel);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 6mm;
+}
+
+.print-heroImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.print-heroFrame {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  top: 18mm;
+  bottom: 18mm;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.print-sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.print-mainFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10mm;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--pv-muted);
+  font-size: 12px;
+}
+
+.print-footerLeft {
+  letter-spacing: 0.06em;
+}
+
+.print-footerRight {
+  letter-spacing: 0.02em;
+}
+
+.print-tocList {
+  display: grid;
+  gap: 8px;
+  margin-top: 8mm;
+}
+
+.print-tocRow {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--pv-paper);
+}
+
+.print-tocNum {
+  font-weight: 800;
+  color: var(--pv-ink);
+}
+
+/* Certificates heading block (shown above first certificate) */
+.print-certificatesHeading {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Certificates: two per page */
+.print-certGrid {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 10px;
+}
+
+.print-certBlock {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-certHeader {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.print-certMedia {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 4px;
+  background: var(--pv-paper);
+}
+
+.print-certMedia img {
+  max-height: 120mm;
+  object-fit: contain;
+}
+
+.print-kicker {
+  letter-spacing: 0.36em;
+  font-weight: 700;
+  color: #666666;
+  font-size: 14px;
+}
+
+.print-displayTitle {
+  letter-spacing: -0.02em;
+}
+
+@media print {
+  html, body, #root {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide action bar and site chrome */
+  .print-actions,
+  header,
+  footer,
+  .MuiAppBar-root {
+    display: none !important;
+  }
+
+  /* Preserve colors exactly */
+  *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove screen padding — @page margins handle spacing */
+  body > #root > * {
+    padding: 0 !important;
+  }
+
+  /* Remove max-width constraint so it fills the page */
+  .MuiContainer-root {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  img, iframe {
+    max-width: 100% !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
